@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoteFumeiro GrowShop</title>
+    <style>
+        :root {
+            --rojo: #e53935;
+            --naranja: #ffb300;
+            --bg-light: #fff;
+            --bg-dark: #212121;
+            --text-light: #fff;
+            --text-dark: #222;
+            --card-light: #fff8f2;
+            --card-dark: #2e2e2e;
+        }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            transition: background 0.3s, color 0.3s;
+        }
+        header {
+            background: linear-gradient(90deg, var(--rojo) 60%, var(--naranja) 100%);
+            color: white;
+            padding: 32px 0 16px 0;
+            text-align: center;
+            position: relative;
+        }
+        .logo {
+            font-size: 2.6rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        nav {
+            margin: 10px 0 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        .modo-oscuro-toggle {
+            background: #fff3e0;
+            color: var(--rojo);
+            border: none;
+            font-weight: bold;
+            padding: 6px 18px;
+            margin-left: 22px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        main {
+            padding: 36px 8vw;
+        }
+        .intro {
+            background: var(--naranja);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            padding: 20px;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(230,57,53,.06);
+        }
+        .sec-titulo {
+            color: var(--rojo);
+        }
+        .filtros {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .filtros button {
+            background: var(--naranja);
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 1px 4px #e5393533;
+            transition: background 0.2s, color 0.2s;
+        }
+        .filtros button.active,
+        .filtros button:hover {
+            background: var(--rojo);
+            color: #fff;
+        }
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+        .producto {
+            border: 1.5px solid var(--rojo);
+            border-radius: 9px;
+            padding: 18px;
+            background: var(--card-light);
+            box-shadow: 0 2px 4px rgba(255,179,0,0.07);
+            text-align: center;
+            transition: background 0.3s, color 0.3s;
+        }
+        .producto h3 {
+            margin-top: 0;
+            color: var(--rojo);
+        }
+        .producto img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        .producto .comprar-btn {
+            display: inline-block;
+            margin-top: 14px;
+            background: var(--naranja);
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .producto .comprar-btn:hover {
+            background: var(--rojo);
+            color: #fff;
+        }
+        #contacto {
+            margin-top: 48px;
+            padding: 28px 18px;
+            background: var(--card-light);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #e5393544;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #contacto h2 {
+            color: var(--rojo);
+            text-align: center;
+        }
+        #contacto form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        #contacto input, #contacto textarea {
+            padding: 7px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+        #contacto button {
+            background: var(--naranja);
+            color: #fff;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        #contacto button:hover {
+            background: var(--rojo);
+        }
+        .datos-empresa {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--rojo);
+            font-size: 1.08em;
+        }
+        .email-empresa {
+            color: var(--naranja);
+        }
+        .telefono-empresa {
+            color: var(--rojo);
+        }
+        footer {
+            text-align: center;
+            background: var(--rojo);
+            color: white;
+            padding: 12px 0;
+            margin-top: 42px;
+        }
+        /* Modo oscuro */
+        body.modo-oscuro {
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+        body.modo-oscuro .intro,
+        body.modo-oscuro .producto,
+        body.modo-oscuro #contacto {
+            background: var(--card-dark);
+            color: var(--text-light);
+        }
+        body.modo-oscuro .producto h3,
+        body.modo-oscuro .sec-titulo,
+        body.modo-oscuro #contacto h2 { color: var(--naranja); }
+        body.modo-oscuro .filtros button {
+            background: var(--card-dark);
+            color: var(--naranja);
+        }
+        body.modo-oscuro .filtros button.active,
+        body.modo-oscuro .filtros button:hover {
+            background: var(--rojo);
+            color: #fff;
+        }
+        body.modo-oscuro #contacto button {
+            background: var(--rojo);
+            color: #fff;
+        }
+        body.modo-oscuro #contacto button:hover {
+            background: var(--naranja);
+        }
+        body.modo-oscuro .datos-empresa .email-empresa { color: var(--naranja);}
+        body.modo-oscuro .datos-empresa .telefono-empresa { color: var(--naranja);}
+        @media (max-width: 710px) {
+            main {padding: 24px 5vw;}
+            .catalogo {grid-template-columns: 1fr;}
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">BoteFumeiro GrowShop</div>
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#contacto">Contacto</a>
+            <button class="modo-oscuro-toggle" id="oscuroToggle">🌑 Oscuro/Claro</button>
+        </nav>
+    </header>
+    <main>
+        <div class="intro">
+            <h2>Bienvenido a BoteFumeiro</h2>
+            <p>
+                Explora nuestro catálogo de productos para el cultivo, parafernalia y CBD. Asesoría profesional y excelentes precios. ¡Haz crecer tu pasión con nosotros!
+            </p>
+        </div>
+        <section id="catalogo">
+            <h2 class="sec-titulo">Catálogo de Productos</h2>
+            <div class="filtros">
+                <button class="active" data-categoria="cultivo">Cultivo</button>
+                <button data-categoria="parafernalia">Parafernalia</button>
+                <button data-categoria="cbd">CBD</button>
+            </div>
+            <div class="catalogo" id="catalogo-lista"></div>
+        </section>
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <form id="contactForm">
+                <input type="text" name="nombre" placeholder="Tu nombre" required />
+                <input type="email" name="email" placeholder="Tu email" required />
+                <textarea name="mensaje" id="mensajeContacto" rows="4" placeholder="Escribe tu mensaje..." required></textarea>
+                <button type="submit">Enviar mensaje</button>
+            </form>
+            <div class="datos-empresa">
+                <div><span class="telefono-empresa">Teléfono: 666 420 223</span></div>
+                <div><span class="email-empresa">Email: BoteFumeiro@gmail.com</span></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        &copy; 2025 BoteFumeiro GrowShop · Rojo & Naranja
+    </footer>
+    <script>
+        // Catálogo de productos actualizado con todas peticiones (semilla y grinder con nueva imagen)
+        const catalogo = {
+            cultivo: [
+                {
+                    nombre: "Sustrato Orgánico Premium",
+                    img: "https://img.icons8.com/color/96/plant-under-sun.png",
+                    desc: "Mejora el crecimiento y la salud de tus plantas con nuestra mezcla especial de nutrientes naturales."
+                },
+                {
+                    nombre: "Semillas de Royal Babuyno Kush",
+                    img: "data:image/jpeg;base64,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",
+                    desc: "Genética exclusiva para cosechas de alta calidad y aromas intensos."
+                },
+                {
+                    nombre: "Kit Riego Automático",
+                    img: "https://img.icons8.com/color/96/watering-can.png",
+                    desc: "Sistema para entregar agua y nutrientes fácilmente."
+                },
+                {
+                    nombre: "Panel LED Full Spectrum",
+                    img: "https://img.icons8.com/color/96/light.png",
+                    desc: "Iluminación óptima para cada fase del crecimiento."
+                }
+            ],
+            parafernalia: [
+                {
+                    nombre: "Grinder Metálico 4 piezas",
+                    img: "data:image/jpeg;base64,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",
+                    desc: "Desmenuza tus flores cómodamente y con estilo."
+                },
+                {
+                    nombre: "Papel RAW",
+                    img: "https://img.icons8.com/color/96/cigarette-paper.png",
+                    desc: "Papel RAW, 100% natural y sin aditivos para una experiencia más pura."
+                },
+                {
+                    nombre: "Bong Cristal Alta Calidad",
+                    img: "https://img.icons8.com/color/96/bong.png",
+                    desc: "Bongs artesanales de gran calidad, hechos a mano y diseñados para la mejor experiencia."
+                },
+                {
+                    nombre: "Filtro carbón activado",
+                    img: "https://img.icons8.com/color/96/filter.png",
+                    desc: "Reduce el daño y mejora el sabor de cada calada."
+                }
+            ],
+            cbd: [
+                {
+                    nombre: "Royal Gorilla",
+                    img: "https://img.icons8.com/color/96/gorilla.png",
+                    desc: "CBD premium con intensos sabores y potentes efectos relajantes."
+                },
+                {
+                    nombre: "Gelato",
+                    img: "https://img.icons8.com/color/96/ice-cream.png",
+                    desc: "CBD con aroma dulce y afrutado para máxima relajación y placer."
+                },
+                {
+                    nombre: "Evil Banana Kush",
+                    img: "https://img.icons8.com/color/96/banana.png",
+                    desc: "Variedad única de CBD con notas dulces y exóticas, perfecta para desconectar."
+                },
+                {
+                    nombre: "Beldia",
+                    img: "https://img.icons8.com/color/96/leaf.png",
+                    desc: "CBD clásico, aroma tradicional y efecto suave de bienestar natural."
+                }
+            ]
+        }
+
+        // Función para mostrar el catálogo
+        function mostrarCatalogo(seccion) {
+            const lista = document.getElementById('catalogo-lista');
+            lista.innerHTML = '';
+            catalogo[seccion].forEach(prod => {
+                lista.innerHTML += `
+                  <div class="producto">
+                    <img src="${prod.img}" alt="${prod.nombre}">
+                    <h3>${prod.nombre}</h3>
+                    <p>${prod.desc}</p>
+                    <a href="#contacto" class="comprar-btn" data-producto="${prod.nombre}">Comprar</a>
+                  </div>`;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            mostrarCatalogo('cultivo');
+            document.querySelectorAll('.filtros button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filtros button').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    mostrarCatalogo(this.dataset.categoria);
+                    // Reasigna el listener de Comprar tras mostrar los productos nuevos
+                    agregarListenerComprar();
+                });
+            });
+
+            // Modo oscuro
+            const oscuroToggle = document.getElementById('oscuroToggle');
+            oscuroToggle.onclick = () => {
+                document.body.classList.toggle('modo-oscuro');
+            };
+
+            // Listener para los botones comprar (inicial)
+            agregarListenerComprar();
+
+            // Formulario de contacto (simulado)
+            document.getElementById('contactForm').onsubmit = function(e){
+                e.preventDefault();
+                alert("¡Mensaje enviado! Nos pondremos en contacto contigo pronto.");
+                this.reset();
+            }
+        });
+
+        // Añade el producto seleccionado en el mensaje
+        function agregarListenerComprar() {
+            document.querySelectorAll('.comprar-btn').forEach(btn => {
+                btn.onclick = function(e) {
+                    const nombreProd = btn.getAttribute('data-producto');
+                    // Navega a la sección de contacto y rellena el mensaje
+                    document.getElementById('mensajeContacto').value = `Quiero información sobre "${nombreProd}".`;
+                    window.location.hash = "contacto";
+                    document.getElementById('mensajeContacto').focus();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
